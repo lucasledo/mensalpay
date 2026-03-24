@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CKEditor container */
+
+.ck-editor__editable {
+  min-height: 150px;
+}
+
+/* DARK MODE */
+
+.dark .ck.ck-editor__main > .ck-editor__editable {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+/* Toolbar */
+
+.dark .ck.ck-toolbar {
+  background: #111827;
+  border-color: #374151;
+}
+
+/* Buttons */
+
+.dark .ck.ck-button {
+  color: #f9fafb;
+}
+
+.dark .ck.ck-button:hover {
+  background: #374151;
+}
+
+/* Dropdown */
+
+.dark .ck.ck-dropdown__panel {
+  background: #1f2937;
+  color: white;
+}
+
+/* Balloon panels */
+
+.dark .ck.ck-balloon-panel {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.ck-wrapper .ck-editor__editable {
+  border-radius: 0.75rem;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-600 dark:text-gray-300 mb-1;
+}
+
+.form-input {
+  @apply w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:ring-2 focus:ring-emerald-500 outline-none transition;
+}
