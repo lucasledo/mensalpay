@@ -1,59 +1,133 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MensalPay
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web para gerenciamento de mensalidades e cobranças, construído com Laravel (API) e Vue 3 (SPA).
 
-## About Laravel
+## Tecnologias
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.2+
+- Laravel 12
+- Laravel Sanctum (autenticação)
+- Spatie Laravel Permission (papéis e permissões)
+- Laravel Telescope
+- Vue 3 + Vue Router + Pinia
+- Vite + Tailwind CSS
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requisitos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 ou superior
+- Composer
+- Node.js 20+ e npm
+- Banco de dados compatível com Laravel (MySQL/MariaDB recomendado)
 
-## Learning Laravel
+## Instalação
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. Clone o repositório e acesse a pasta do projeto.
+2. Instale dependências PHP:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
+```
 
-## Laravel Sponsors
+3. Crie o arquivo de ambiente:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+cp .env.example .env
+```
 
-### Premium Partners
+4. Configure as variáveis do `.env` (principalmente banco e APP_URL).
+5. Gere a chave da aplicação:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+php artisan key:generate
+```
 
-## Contributing
+6. Execute as migrations e seeders (se necessário):
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan migrate
+php artisan db:seed
+```
 
-## Code of Conduct
+7. Instale dependências front-end:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+npm install
+```
 
-## Security Vulnerabilities
+## Executando em desenvolvimento
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Forma recomendada (sube API, fila, logs e Vite juntos):
 
-## License
+```bash
+composer run dev
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Alternativa manual:
+
+```bash
+php artisan serve
+php artisan queue:listen --tries=1 --timeout=0
+npm run dev
+```
+
+## Build para produção
+
+```bash
+npm run build
+```
+
+## Testes
+
+```bash
+composer test
+```
+
+ou
+
+```bash
+php artisan test
+```
+
+## Arquitetura
+
+O projeto segue uma organização em camadas:
+
+- `app/Http/Controllers`: entrada HTTP (API)
+- `app/Services`: regras de negócio
+- `app/Repositories`: acesso a dados
+- `app/Models`: entidades Eloquent
+
+Também utiliza helpers em `app/Support/helpers.php` e enumerações em `app/Enum`.
+
+## Módulos principais
+
+- Autenticação (`/api/login`, `/api/logout`, `/api/user`)
+- Parceiros (`/api/partners`)
+- Cobranças (`/api/charges`)
+- Configurações (`/api/settings`)
+- Usuários e papéis (`/api/users`, `/api/roles`)
+
+As rotas protegidas usam `auth:sanctum`.
+
+## Rotas
+
+- API: `routes/api.php`
+- Front-end SPA (fallback): `routes/web.php`
+
+## Comandos úteis
+
+```bash
+php artisan migrate:fresh --seed
+php artisan config:clear
+php artisan route:list
+php artisan telescope:install
+```
+
+## Observações
+
+- O front-end roda como SPA com fallback para a view `vue-app`.
+- Verifique permissões de escrita nas pastas `storage` e `bootstrap/cache` em ambiente Linux.
+
+## Licença
+
+Este projeto é privado (uso interno). Defina a licença conforme a política do time.
