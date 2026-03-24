@@ -1,68 +1,68 @@
 # MensalPay
 
-Sistema web para gerenciamento de mensalidades e cobranças, construído com Laravel (API) e Vue 3 (SPA).
+Web system for subscription and billing management, built with Laravel (API) and Vue 3 (SPA).
 
-## Tecnologias
+## Technologies
 
 - PHP 8.2+
 - Laravel 12
-- Laravel Sanctum (autenticação)
-- Spatie Laravel Permission (papéis e permissões)
+- Laravel Sanctum (authentication)
+- Spatie Laravel Permission (roles and permissions)
 - Laravel Telescope
 - Vue 3 + Vue Router + Pinia
 - Vite + Tailwind CSS
 
-## Requisitos
+## Requirements
 
-- PHP 8.2 ou superior
+- PHP 8.2 or higher
 - Composer
-- Node.js 20+ e npm
-- Banco de dados compatível com Laravel (MySQL/MariaDB recomendado)
+- Node.js 20+ and npm
+- Laravel-compatible database (MySQL/MariaDB recommended)
 
-## Instalação
+## Installation
 
-1. Clone o repositório e acesse a pasta do projeto.
-2. Instale dependências PHP:
+1. Clone the repository and enter the project folder.
+2. Install PHP dependencies:
 
 ```bash
 composer install
 ```
 
-3. Crie o arquivo de ambiente:
+3. Create the environment file:
 
 ```bash
 cp .env.example .env
 ```
 
-4. Configure as variáveis do `.env` (principalmente banco e APP_URL).
-5. Gere a chave da aplicação:
+4. Configure `.env` variables (especially database settings and APP_URL).
+5. Generate the application key:
 
 ```bash
 php artisan key:generate
 ```
 
-6. Execute as migrations e seeders (se necessário):
+6. Run migrations and seeders (if needed):
 
 ```bash
 php artisan migrate
 php artisan db:seed
 ```
 
-7. Instale dependências front-end:
+7. Install front-end dependencies:
 
 ```bash
 npm install
 ```
 
-## Executando em desenvolvimento
+## Running in Development
 
-Forma recomendada (sube API, fila, logs e Vite juntos):
+Recommended approach (starts API, queue, logs, and Vite together):
 
 ```bash
 composer run dev
 ```
 
-Alternativa manual:
+Manual alternative:
 
 ```bash
 php artisan serve
@@ -70,51 +70,51 @@ php artisan queue:listen --tries=1 --timeout=0
 npm run dev
 ```
 
-## Build para produção
+## Production Build
 
 ```bash
 npm run build
 ```
 
-## Testes
+## Tests
 
 ```bash
 composer test
 ```
 
-ou
+or
 
 ```bash
 php artisan test
 ```
 
-## Arquitetura
+## Architecture
 
-O projeto segue uma organização em camadas:
+The project follows a layered architecture:
 
-- `app/Http/Controllers`: entrada HTTP (API)
-- `app/Services`: regras de negócio
-- `app/Repositories`: acesso a dados
-- `app/Models`: entidades Eloquent
+- `app/Http/Controllers`: HTTP entrypoints (API)
+- `app/Services`: business rules
+- `app/Repositories`: data access
+- `app/Models`: Eloquent entities
 
-Também utiliza helpers em `app/Support/helpers.php` e enumerações em `app/Enum`.
+It also uses helpers in `app/Support/helpers.php` and enums in `app/Enum`.
 
-## Módulos principais
+## Main Modules
 
-- Autenticação (`/api/login`, `/api/logout`, `/api/user`)
-- Parceiros (`/api/partners`)
-- Cobranças (`/api/charges`)
-- Configurações (`/api/settings`)
-- Usuários e papéis (`/api/users`, `/api/roles`)
+- Authentication (`/api/login`, `/api/logout`, `/api/user`)
+- Partners (`/api/partners`)
+- Charges (`/api/charges`)
+- Settings (`/api/settings`)
+- Users and roles (`/api/users`, `/api/roles`)
 
-As rotas protegidas usam `auth:sanctum`.
+Protected routes use `auth:sanctum`.
 
-## Rotas
+## Routes
 
 - API: `routes/api.php`
 - Front-end SPA (fallback): `routes/web.php`
 
-## Comandos úteis
+## Useful Commands
 
 ```bash
 php artisan migrate:fresh --seed
@@ -123,11 +123,11 @@ php artisan route:list
 php artisan telescope:install
 ```
 
-## Observações
+## Notes
 
-- O front-end roda como SPA com fallback para a view `vue-app`.
-- Verifique permissões de escrita nas pastas `storage` e `bootstrap/cache` em ambiente Linux.
+- The front-end runs as an SPA with fallback to the `vue-app` view.
+- Ensure write permissions for `storage` and `bootstrap/cache` on Linux environments.
 
-## Licença
+## License
 
-Este projeto é privado (uso interno). Defina a licença conforme a política do time.
+This project is private (internal use). Define the license according to your team's policy.
